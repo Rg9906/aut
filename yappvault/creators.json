@@ -1,0 +1,33 @@
+{
+  "_readme": "Nothing is ever fetched or posted for a creator unless approved is true. Flip it only after you have a written OK or an official clipping program that covers what you post. Put the proof link in proof_url.",
+  "defaults": {
+    "range": "7d",
+    "min_seconds": 12,
+    "max_seconds": 55,
+    "min_views": 2000,
+    "candidates_per_creator": 8
+  },
+  "creators": [
+    {
+      "name": "IShowSpeed",
+      "twitch": "ishowspeed",
+      "approved": false,
+      "proof_url": "https://contentrewards.com/articles/ishowspeed-clipping-campaign",
+      "note": "Has an official paid clipping campaign, but it only covers footage from specific streams named in its rules. Read them and ask before approving."
+    },
+    {
+      "name": "Kai Cenat",
+      "twitch": "kaicenat",
+      "approved": false,
+      "proof_url": "",
+      "note": "No official yes found. Ask first."
+    },
+    {
+      "name": "xQc",
+      "twitch": "xqc",
+      "approved": false,
+      "proof_url": "",
+      "note": "Mixed signals: other clip channels have been struck. Ask first."
+    }
+  ]
+}
