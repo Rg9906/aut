@@ -1,0 +1,70 @@
+name: yappvault-short
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 18:00 IST daily
+  workflow_dispatch:
+
+concurrency: yappvault-short
+
+permissions:
+  contents: write   # lets the job commit state/yv_used.json
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YV_REFRESH_TOKEN: ${{ secrets.YV_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kill switch (state/PAUSE stops everything, state/YV_PAUSE stops only Yappvault)
+        run: test ! -f state/PAUSE && test ! -f state/YV_PAUSE || (echo "paused"; exit 78)
+
+      - name: Read privacy level (state/yv_privacy)
+        run: echo "YV_PRIVACY=$(tr -d '[:space:]' < state/yv_privacy 2>/dev/null || echo private)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Setup
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install -q yt-dlp faster-whisper google-api-python-client google-auth
+
+      - name: Cache Whisper model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Pick + download next clip (approved creators only)
+        id: pick
+        run: echo "clip=$(python3 yappvault/fetch.py)" >> "$GITHUB_OUTPUT"
+
+      - name: Render + QC
+        if: steps.pick.outputs.clip != ''
+        run: python3 yappvault/render.py "${{ steps.pick.outputs.clip }}"
+
+      - name: Upload to YouTube (only if the Yappvault token is set and QC passed)
+        if: steps.pick.outputs.clip != '' && env.YV_REFRESH_TOKEN != ''
+        run: python3 yappvault/upload.py "${{ steps.pick.outputs.clip }}"
+
+      - name: Commit state
+        if: steps.pick.outputs.clip != '' && env.YV_REFRESH_TOKEN != ''
+        run: |
+          git config user.name "yappvault-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/
+          git diff --staged --quiet || git commit -m "state: yappvault posted ${{ steps.pick.outputs.clip }}"
+          git push
+
+      - name: Keep artifact
+        if: steps.pick.outputs.clip != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: yappvault-short
+          path: out/yv/*/final.mp4
