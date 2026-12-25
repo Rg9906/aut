@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = {"titleCard", "agenda", "recap", "endCard", "bigText", "terminal", "code", "compare"}
 KINDS = {"cmd", "out", "err", "hl"}
-EMOS = {"neutral", "happy", "shocked", "angry", "confused", "thinking", "smug", "sad"}
+EMOS = {"neutral", "happy", "shocked", "angry", "confused", "thinking", "smug", "dead"}
 
 
 def lint(p):
