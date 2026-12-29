@@ -1,0 +1,274 @@
+{
+ "id": "2026-12-02-dns",
+ "episode": 13,
+ "title": "How DNS finds a website (and why changes feel slow)",
+ "description": "You type a name, the browser needs a number. Byte and Compy follow a DNS lookup and explain TTL caching.\n\n#programming #networking #dns #shorts",
+ "tags": [
+  "DNS",
+  "networking",
+  "TTL",
+  "caching",
+  "how the internet works",
+  "coding shorts"
+ ],
+ "angle": "A DNS lookup goes from the resolver to a root server, a TLD server and an authoritative server, and cached answers with a TTL are why record changes take time to show up.",
+ "hook": "You change a DNS record and half the world still sees the old address.",
+ "scenes": [
+  {
+   "speaker": "byte",
+   "narration": "You type a name. Your browser needs a number. Who translates?",
+   "emotions": {
+    "byte": "confused",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "titleCard",
+    "props": {
+     "kicker": "TODAY'S QUESTION",
+     "title": "How DNS works",
+     "chips": [
+      "Networking",
+      "The internet"
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "The lookup chain, who answers at each step, and why changes feel slow.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "agenda",
+    "props": {
+     "heading": "In this episode",
+     "items": [
+      "The lookup chain",
+      "Caching and TTL",
+      "Why changes lag"
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "Computers connect by IP address, not by name. Something has to look it up.",
+   "emotions": {
+    "byte": "thinking",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "bigText",
+    "props": {
+     "text": "example.com = ?",
+     "sub": "browsers need an IP address"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Your resolver does the legwork. It asks a root server first, which points to the .com server.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "terminal",
+    "props": {
+     "lines": [
+      {
+       "text": "resolver: example.com?",
+       "kind": "cmd"
+      },
+      {
+       "text": "root: ask the .com server",
+       "kind": "out"
+      }
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "So the .com server points onward again?",
+   "emotions": {
+    "byte": "confused",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "compare",
+    "props": {
+     "left": {
+      "title": ".com server",
+      "value": "knows who to ask"
+     },
+     "right": {
+      "title": "authoritative server",
+      "value": "holds the real record"
+     },
+     "footer": "two referrals, one answer"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Yes. The authoritative server holds the record and returns the actual address.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "terminal",
+    "props": {
+     "lines": [
+      {
+       "text": "ask authoritative server",
+       "kind": "cmd"
+      },
+      {
+       "text": "A record: 203.0.113.7",
+       "kind": "out"
+      }
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "That's several stops per website. Surely it doesn't do that every single time.",
+   "emotions": {
+    "byte": "thinking",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "bigText",
+    "props": {
+     "text": "Every page load?",
+     "sub": "that would be slow"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "It caches. Each answer carries a TTL, a timer for how long it can be reused.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "compare",
+    "props": {
+     "left": {
+      "title": "TTL 300",
+      "value": "reuse for 5 minutes"
+     },
+     "right": {
+      "title": "Cache hit",
+      "value": "skip the whole chain"
+     },
+     "footer": "stored until the timer ends"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "Which is why you change a record and the old address keeps showing up.",
+   "emotions": {
+    "byte": "thinking",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "terminal",
+    "props": {
+     "lines": [
+      {
+       "text": "update the record",
+       "kind": "cmd"
+      },
+      {
+       "text": "resolver: still cached",
+       "kind": "out"
+      },
+      {
+       "text": "old address served",
+       "kind": "err"
+      }
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Resolver, root, TLD, authoritative. Caching and TTL do the rest.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "recap",
+    "props": {
+     "label": "TODAY'S RULE",
+     "rule": "Name in, address out, cached for the TTL",
+     "code": "root > .com > authoritative"
+    }
+   },
+   "fx": [
+    {
+     "t": 0.0,
+     "type": "zoom"
+    }
+   ]
+  },
+  {
+   "speaker": "byte",
+   "narration": "Follow for more. Next: pointers without the fear.",
+   "emotions": {
+    "byte": "happy",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "endCard",
+    "props": {
+     "cta": "Follow",
+     "next": "Pointers without the fear",
+     "hint": "More Byte & Compy sketches coming"
+    }
+   },
+   "fx": [
+    {
+     "t": 0.0,
+     "type": "zoom"
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "DNS resolution goes resolver, root server, TLD server, authoritative server; answers are cached for their TTL, which is why record changes take time to propagate",
+   "source": "https://www.freecodecamp.org/news/how-dns-works-the-internets-address-book/"
+  }
+ ],
+ "series": "Byte & Compy",
+ "speakers": {
+  "byte": {
+   "voice": "af_heart",
+   "speed": 1.08
+  },
+  "compy": {
+   "voice": "bm_george",
+   "speed": 0.98
+  }
+ },
+ "contains_synthetic_media": true
+}

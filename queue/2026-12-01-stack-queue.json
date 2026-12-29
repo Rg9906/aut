@@ -1,0 +1,278 @@
+{
+ "id": "2026-12-01-stack-queue",
+ "episode": 12,
+ "title": "Stack vs queue (newest first or oldest first)",
+ "description": "Undo works one way, the printer line works the other. Byte and Compy explain stacks and queues.\n\n#programming #datastructures #computerscience #shorts",
+ "tags": [
+  "stack",
+  "queue",
+  "LIFO",
+  "FIFO",
+  "data structures",
+  "coding shorts"
+ ],
+ "angle": "A stack returns the newest item first and a queue returns the oldest first, which is why undo and the call stack are stacks while print jobs are queued.",
+ "hook": "Undo reverses your last edit, but a printer prints the first job first. Same idea, opposite order.",
+ "scenes": [
+  {
+   "speaker": "byte",
+   "narration": "Undo reverses your last edit, not your first. A printer does the opposite. Why?",
+   "emotions": {
+    "byte": "confused",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "titleCard",
+    "props": {
+     "kicker": "TODAY'S QUESTION",
+     "title": "Stack vs queue",
+     "chips": [
+      "Data structures",
+      "LIFO / FIFO"
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Two ways to line things up, where each one shows up, and how to pick.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "agenda",
+    "props": {
+     "heading": "In this episode",
+     "items": [
+      "The stack",
+      "The queue",
+      "How to pick"
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "Start with the stack. The last thing in is the first thing out.",
+   "emotions": {
+    "byte": "thinking",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "bigText",
+    "props": {
+     "text": "LIFO",
+     "sub": "last in, first out"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Push three items, pop once, and you get the newest one back.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "terminal",
+    "props": {
+     "lines": [
+      {
+       "text": "push A",
+       "kind": "cmd"
+      },
+      {
+       "text": "push B",
+       "kind": "cmd"
+      },
+      {
+       "text": "push C",
+       "kind": "cmd"
+      },
+      {
+       "text": "pop -> C",
+       "kind": "out"
+      }
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "Your undo button works like this. So does the function call stack.",
+   "emotions": {
+    "byte": "happy",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "compare",
+    "props": {
+     "left": {
+      "title": "Undo",
+      "value": "newest edit first"
+     },
+     "right": {
+      "title": "Call stack",
+      "value": "newest call first"
+     },
+     "footer": "both are stacks"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "A queue is the polite one. First in, first out, like a line at the printer.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "bigText",
+    "props": {
+     "text": "FIFO",
+     "sub": "first in, first out"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "Same three items, but now dequeue hands back the oldest one.",
+   "emotions": {
+    "byte": "thinking",
+    "compy": "neutral"
+   },
+   "visual": {
+    "type": "terminal",
+    "props": {
+     "lines": [
+      {
+       "text": "enqueue A",
+       "kind": "cmd"
+      },
+      {
+       "text": "enqueue B",
+       "kind": "cmd"
+      },
+      {
+       "text": "enqueue C",
+       "kind": "cmd"
+      },
+      {
+       "text": "dequeue -> A",
+       "kind": "out"
+      }
+     ]
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Same items, different order. Which one you want depends on whether newest or oldest should leave first.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "compare",
+    "props": {
+     "left": {
+      "title": "Stack",
+      "value": "newest out first"
+     },
+     "right": {
+      "title": "Queue",
+      "value": "oldest out first"
+     },
+     "footer": "same items, different order"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "byte",
+   "narration": "A stack-based printer would print everyone's memes before your thesis.",
+   "emotions": {
+    "byte": "shocked",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "bigText",
+    "props": {
+     "text": "Stack printer",
+     "sub": "your thesis prints last"
+    }
+   },
+   "fx": []
+  },
+  {
+   "speaker": "compy",
+   "narration": "Need newest first, use a stack. Need fairness, use a queue.",
+   "emotions": {
+    "byte": "neutral",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "recap",
+    "props": {
+     "label": "TODAY'S RULE",
+     "rule": "Newest first: stack. Oldest first: queue",
+     "code": "stack.pop()  /  queue.shift()"
+    }
+   },
+   "fx": [
+    {
+     "t": 0.0,
+     "type": "zoom"
+    }
+   ]
+  },
+  {
+   "speaker": "byte",
+   "narration": "Follow for more. Next: how DNS finds a website.",
+   "emotions": {
+    "byte": "happy",
+    "compy": "smug"
+   },
+   "visual": {
+    "type": "endCard",
+    "props": {
+     "cta": "Follow",
+     "next": "How DNS finds a website",
+     "hint": "More Byte & Compy sketches coming"
+    }
+   },
+   "fx": [
+    {
+     "t": 0.0,
+     "type": "zoom"
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "A stack is last-in, first-out and is used for undo and function calls; a queue is first-in, first-out, like a print queue",
+   "source": "https://www.uvm.edu/~cbcafier/cs1210/book/11_loops/stacks_and_queues.html"
+  }
+ ],
+ "series": "Byte & Compy",
+ "speakers": {
+  "byte": {
+   "voice": "af_heart",
+   "speed": 1.08
+  },
+  "compy": {
+   "voice": "bm_george",
+   "speed": 0.98
+  }
+ },
+ "contains_synthetic_media": true
+}
