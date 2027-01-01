@@ -50,7 +50,10 @@ def build_description(script):
     if tags:
         parts.append(" ".join(dict.fromkeys(tags)))
 
-    return "\n\n".join(parts)[:4900]
+    text = "\n\n".join(parts)
+    # YouTube rejects < and > in descriptions (invalidDescription 400)
+    text = text.replace("->", "\u2192").replace("<", "\u2039").replace(">", "\u203a")
+    return text[:4900]
 
 
 if __name__ == "__main__":
